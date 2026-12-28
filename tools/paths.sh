@@ -17,6 +17,6 @@ MAC_ARCH="${MAC_ARCH:-arm64}"; MSUF=""; [ "$MAC_ARCH" = arm64 ] || MSUF="-$MAC_A
 MB="${MB:-$HOME/mbuild$MSUF}"   # the macOS build's dependencies (tools/macos/build-deps.sh)
 IB="${IB:-$HOME/ibuild}"   # the iOS and tvOS builds' dependencies (tools/apple/build-deps.sh)
 case "$ROOT" in /mnt/*) BUILD_ROOT="${BUILD_ROOT:-$HOME/obuild/$(basename "$ROOT")}";; *) BUILD_ROOT="${BUILD_ROOT:-$ROOT/build}";; esac
-APPID="${APPID:-io.github.betterstremio.origin}"   # 3.0.0 on; 2.1.12 was the last tv.stremioorigin.app (Stremio Origin's id)
+export APPID="${APPID:-io.github.josippapez.origin}"   # an own build: installs beside the official io.github.betterstremio.origin
 JOBS="${JOBS:-$(getconf _NPROCESSORS_ONLN)}"
 TP="$ROOT/third_party"

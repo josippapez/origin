@@ -1325,18 +1325,20 @@ static int about_opts(void) {
 #endif
     s->raw = 1;
   }
-  {
-    Setting *s = &supS[n++];
-    set_act(s, "__check", T("Check for updates"),
-            st == UPD_CHECKING ? T("Checking for updates…")
-            : st == UPD_ERROR  ? T("Could not check for updates")
-            : av               ? T1("Version {v} is available", "v", av)
-            : st == UPD_NONE   ? T("You have the latest version")
-                               : "");
-    s->raw = 1;
+  if (strcmp(SB_APP_ID, "io.github.josippapez.origin")) { /* (an own build has no updates to check for) */
+    {
+      Setting *s = &supS[n++];
+      set_act(s, "__check", T("Check for updates"),
+              st == UPD_CHECKING ? T("Checking for updates…")
+              : st == UPD_ERROR  ? T("Could not check for updates")
+              : av               ? T1("Version {v} is available", "v", av)
+              : st == UPD_NONE   ? T("You have the latest version")
+                                 : "");
+      s->raw = 1;
+    }
+    set_s(&supS[n++], "updAuto", "Check for updates automatically",
+          "When the app starts and every 6 hours. Off: only when you choose Check for updates", OO, 2, "true");
   }
-  set_s(&supS[n++], "updAuto", "Check for updates automatically",
-        "When the app starts and every 6 hours. Off: only when you choose Check for updates", OO, 2, "true");
   set_act(&supS[n++], "__logs", "Share logs", "Share the code and describe the issue");
   if (welcome_support_url()[0])
     set_act(&supS[n++], "__support", "Support the project", "A coffee keeps it going. A star helps others find it");

@@ -35,6 +35,7 @@ float key_hint(float x, float y, int key, const char *label, uint32_t col,
 #define SB_NEW_APP_ID "io.github.betterstremio.origin"
 #endif
 #define SB_BRIDGE (strcmp(SB_APP_ID, SB_NEW_APP_ID) != 0)
+#define SB_OWN_BUILD (strcmp(SB_APP_ID, "io.github.josippapez.origin") == 0)
 /* this build's own package kind among the release's files: <appid>_<x.y.z><PKG_KIND> */
 #define PKG_KIND SB_PKG_KIND
 #define PKG_KIND_LEN (sizeof PKG_KIND - 1)
@@ -431,6 +432,8 @@ static void on_releases(int st, const unsigned char *body, size_t len, void *ud)
   done(has ? &best : NULL, manual);
 }
 void update_check(int manual) {
+  if (SB_OWN_BUILD)
+    return; /* the releases are the official app's: this build never offers or installs one */
   read_current();
   if (U.state == UPD_CHECKING || U.state == UPD_INSTALLING)
     return;

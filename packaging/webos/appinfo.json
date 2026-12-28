@@ -4,7 +4,7 @@
   "vendor": "Origin",
   "type": "native",
   "main": "stremioorigin",
-  "title": "Origin",
+  "title": "Origin (own build)",
   "icon": "icon.png",
   "largeIcon": "largeIcon.png",
   "bgColor": "#121214",
