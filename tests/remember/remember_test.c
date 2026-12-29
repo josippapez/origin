@@ -146,6 +146,14 @@ int main(void) {
   play("tt2", "tt2:1:5", "http://show/picked2", 1);
   assert(is("tt2", "*", "http://show/picked2", 1));
 
+  play("tt2", "*", "http://show/odd", 1); /* an addon's episode whose id is the series record's own name: left out */
+  assert(is("tt2", "*", "http://show/picked2", 1));
+  char longId[300], longVid[310];
+  memset(longId, 'x', sizeof longId - 1);
+  longId[sizeof longId - 1] = 0;
+  snprintf(longVid, sizeof longVid, "%s:1:1", longId);
+  play(longId, longVid, "http://show/long", 1);
+
   cJSON_DeleteItemFromArray(store_node("addons"), 0); /* the addon is removed: nothing of it is offered again */
   assert(!sb_resume_stream("tt2", "tt2:1:5", &s));
   assert(!sb_resume_stream("tt2", "*", &s));
