@@ -36,10 +36,6 @@ NetRange *net_range_new(void) {
 void net_range_free(NetRange *r) {
   free(r);
 }
-const char *net_range_url(NetRange *r) {
-  (void)r;
-  return "";
-}
 void net_range_strict(NetRange *r, int on) {
   r->strict = on;
 }

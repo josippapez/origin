@@ -7664,11 +7664,10 @@ static void start_video(void) {
     mkv = NULL;
   }
   if (!P.isHls && !P.isTrailer && !strncmp(P.url, "http", 4)) {
-    int fl;
-    double from = resume_sec(&fl); /* (the library's place too: from 0 its first reads were for the film's start) */
-    int idx = SB_WEBOS && !P.isP2p && hls_conv_available() &&
-                  (P.r81.armed || (P.dts.deferUntil && from > 0)); /* (#81) */
-    mkv = mkv_open_index(P.url, from, P.isP2p, idx); /* not Matroska: it gives up after one small read */
+    int fl, idx = SB_WEBOS && !P.isP2p && hls_conv_available() &&
+                  (P.r81.armed || (P.dts.deferUntil && resume_sec(&fl) > 0)); /* (#81) */
+    mkv = mkv_open_index(P.url, P.startAt > 0 ? P.startAt : 0, P.isP2p, idx); /* not Matroska: it gives up after one
+                                                                                   small read */
   }
   if (!P.downloadKey) {
     load_ext_subs(0);
