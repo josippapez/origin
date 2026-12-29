@@ -2538,6 +2538,7 @@ static void load_emb_tracks(void) {
     if (!P.embMayGrow || P.nEmb || video_live())
       P.embKnown = 1;
   }
+  mark_forced_by_name(P.emb, P.nEmb);
   unsigned sig2 = 0;
   for (int i = 0; i < P.nEmb; i++)
     sig2 = sig2 * 31 + (unsigned)P.emb[i].idx + 7;

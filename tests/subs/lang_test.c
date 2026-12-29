@@ -42,6 +42,18 @@ int main(void) {
   assert(!find_forced_sub(forced, 1, "eng"));
   assert(!find_forced_sub(forced, 4, "und") && !find_forced_sub(forced, 4, "") && !find_forced_sub(forced, 4, NULL));
   assert(!find_forced_sub(forced, 4, "fre"));
+  /* forced tracks a file only names so: the whole track is the one picked, the forced one stays for Forced subtitles */
+  VidTrack named[] = { { .lang = "en", .name = "BTM FRC" }, { .lang = "en", .name = "BTM" },
+                       { .lang = "en", .name = "BTM SDH" }, { .lang = "es-419", .name = "BTM FRC" },
+                       { .lang = "es-419", .name = "BTM LA" }, { .lang = "fr-CA", .name = "FRC" },
+                       { .lang = "de", .name = "German [forced]" }, { .lang = "it", .name = "Non-Forced" },
+                       { .lang = "pl", .name = "Enforced" } };
+  assert(find_embedded_sub(named, 9, "eng") == named);
+  mark_forced_by_name(named, 9);
+  assert(find_embedded_sub(named, 9, "eng") == named + 1);
+  assert(find_forced_sub(named, 9, "eng") == named);
+  assert(named[3].forced && !named[4].forced && !named[2].forced);
+  assert(!named[5].forced && named[6].forced && !named[7].forced && !named[8].forced);
   char buf[64];
   for (size_t i = 0; i < sizeof cases/sizeof cases[0]; i++) {
     assert(!strcmp(subs_lang_canon(cases[i][0],buf,sizeof buf),cases[i][1]));

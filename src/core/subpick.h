@@ -2,6 +2,8 @@
 #define SB_SUBPICK_H
 #include "core/video.h"
 #include "core/subs.h"
+#include <ctype.h>
+#include <string.h>
 #include <strings.h>
 
 /* The MKV index is the ordinal among all subtitle tracks, including bitmap tracks.
@@ -13,6 +15,31 @@ static inline int native_text_match(const VidTrack *file, const VidTrack *backen
     return 0;
   return !*file->lang || !*backend->lang || !strcasecmp(file->lang, "und") ||
          !strcasecmp(backend->lang, "und") || subs_lang_match(file->lang, backend->lang);
+}
+
+/* a word on its own in a track's name, in either case; "non-forced" and "not forced" do not say it */
+static inline int name_says(const char *name, const char *word) {
+  size_t l = strlen(word);
+  for (const char *p = name; *p; p++) {
+    if (strncasecmp(p, word, l) || isalnum((unsigned char)p[l]) || (p > name && isalnum((unsigned char)p[-1])))
+      continue;
+    if (p - name >= 4 && (!strncasecmp(p - 4, "non", 3) || !strncasecmp(p - 4, "not", 3)))
+      continue;
+    return 1;
+  }
+  return 0;
+}
+/* Some files do not flag their forced tracks and only name them so: "English Forced", or "FRC" beside the whole track.
+   "FRC" counts only with another track in the same language, as it can stand for French (Canada) too */
+static inline void mark_forced_by_name(VidTrack *tracks, int n) {
+  for (int i = 0; i < n; i++) {
+    int frc = name_says(tracks[i].name, "frc"), whole = 0;
+    for (int k = 0; frc && !whole && k < n; k++)
+      whole = !tracks[k].forced && !strcasecmp(tracks[k].lang, tracks[i].lang) && !name_says(tracks[k].name, "frc") &&
+              !name_says(tracks[k].name, "forced");
+    if (whole || name_says(tracks[i].name, "forced"))
+      tracks[i].forced = 1;
+  }
 }
 
 static inline const VidTrack *find_embedded_sub(const VidTrack *tracks, int n, const char *want) {
