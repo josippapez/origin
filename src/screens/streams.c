@@ -667,6 +667,8 @@ static void play(int i) {
     app_open_external(u, "");
     return;
   }
+  if (S.kind[i] == R_BEST) /* (the way back from a source picked by hand: the app chooses for the series again) */
+    sb_forget_stream(S.id, "*");
   if (S.kind[i] != R_PLAIN) /* the last played and the best rows: chosen by the app, a failure moves on by itself */
     app_play_auto(s, S.type, S.id, S.vid, 0);
   else {
