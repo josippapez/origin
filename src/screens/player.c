@@ -2520,7 +2520,7 @@ static void load_emb_tracks(void) {
         snprintf(v->name, sizeof v->name, "%s", t[i].name);
         v->idx = t[i].n;
         v->forced = t[i].forced;
-        P.nEmbAuto += kind == 1;
+        P.nEmbAuto++; /* (own build: by itself too) */
       }
     P.nEmb = k;
     P.mkvTracksOk = 1;
